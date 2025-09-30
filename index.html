@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>জরুরি সহায়তা | SOS</title>
+  <meta name="theme-color" content="#111827" />
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#121a2f80;
+      --border:#243b5e;
+      --text:#e5e7eb;
+      --muted:#9aa8c7;
+      --accent:#ef4444;
+      --accent-2:#22c55e;
+      --accent-3:#3b82f6;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --glass:backdrop-filter: saturate(1.2) blur(10px);
+      --radius:16px;
+    }
+    [data-theme="light"]{
+      --bg:#f1f5f9;
+      --card:#ffffffb3;
+      --border:#e2e8f0;
+      --text:#0f172a;
+      --muted:#475569;
+      --accent:#b91c1c;
+      --accent-2:#16a34a;
+      --accent-3:#2563eb;
+      --shadow:0 10px 24px rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% 10%, #18203a 0%, transparent 60%),
+        radial-gradient(900px 500px at 90% 20%, #13244d 0%, transparent 60%),
+        radial-gradient(900px 600px at 50% 90%, #0e1a34 0%, transparent 60%),
+        var(--bg);
+      min-height:100%;
+    }
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:18px 20px;
+      position:sticky;top:0;z-index:100;
+      background:linear-gradient(to bottom, rgba(0,0,0,.35), transparent);
+      backdrop-filter: blur(8px);
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:40px;height:40px;border-radius:12px;
+      background:linear-gradient(135deg,#ef4444,#f59e0b);
+      box-shadow:0 6px 16px rgba(239,68,68,.35);
+      display:grid;place-items:center;
+    }
+    .logo svg{filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+    .title{font-weight:700;letter-spacing:.2px}
+    .muted{color:var(--muted);font-size:13px}
+    .toolbar{display:flex;gap:10px}
+    .btn{
+      border:none;outline:none;cursor:pointer;
+      padding:12px 14px;border-radius:12px;
+      color:var(--text);
+      background:linear-gradient(180deg, #1b2745, #101833);
+      border:1px solid var(--border);
+      box-shadow:var(--shadow);
+      transition:transform .08s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn:active{transform:translateY(0)}
+    .btn.secondary{
+      background:linear-gradient(180deg,#17233f,#101833);
+    }
+    .btn.accent{
+      background:linear-gradient(135deg,#ef4444,#f59e0b);
+      color:white;border:none;
+      box-shadow:0 10px 24px rgba(239,68,68,.35);
+    }
+    .container{
+      max-width:1000px;margin:0 auto;padding:20px;
+      display:grid;grid-template-columns:1fr;gap:20px;
+    }
+    @media (min-width:900px){
+      .container{grid-template-columns:1.2fr .8fr}
+    }
+    .card{
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      background:var(--card);
+      box-shadow:var(--shadow);
+      padding:18px;
+      position:relative;
+    }
+    .card::after{
+      content:"";
+      position:absolute;inset:0;border-radius:inherit;
+      border:1px solid rgba(255,255,255,.06);
+      pointer-events:none;
+    }
+    .card h2{
+      margin:0 0 10px;font-size:18px;font-weight:700;letter-spacing:.2px
+    }
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+    .stack{display:flex;flex-direction:column;gap:10px}
+    .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .input, select, textarea{
+      width:100%;padding:12px 14px;border-radius:12px;
+      border:1px solid var(--border);background:rgba(16,24,51,.6);
+      color:var(--text);outline:none;transition:border .2s ease;
+    }
+    .input:focus, select:focus, textarea:focus{border-color:#3b82f6}
+    .label{font-size:12px;color:var(--muted);margin-bottom:6px}
+    .divider{height:1px;background:linear-gradient(to right, transparent, rgba(255,255,255,.08), transparent);margin:12px 0}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 12px;border-radius:999px;border:1px solid var(--border);
+      background:rgba(16,24,51,.5);font-size:13px;color:var(--text)
+    }
+    .badge input{accent-color:#ef4444}
+    .sos{
+      display:grid;place-items:center;min-height:220px;border-radius:20px;
+      background:
+        radial-gradient(600px 240px at 50% 0%, rgba(255,255,255,.08), transparent 60%),
+        linear-gradient(135deg,#0f172a,#121a2f 40%, #0f172a);
+      border:1px solid var(--border);
+      position:relative;overflow:hidden;
+    }
+    .sos .big{
+      width:180px;height:180px;border-radius:50%;
+      background:linear-gradient(135deg,#ef4444,#f59e0b);
+      box-shadow:0 18px 40px rgba(239,68,68,.35), inset 0 -6px 24px rgba(0,0,0,.35);
+      border:none;color:#fff;font-size:28px;font-weight:800;letter-spacing:1px;
+      cursor:pointer;transition:transform .08s ease;
+    }
+    .sos .big:active{transform:scale(.98)}
+    .status{
+      position:absolute;bottom:12px;left:12px;right:12px;
+      display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)
+    }
+    .actions{display:flex;gap:10px;flex-wrap:wrap}
+    .actions .btn{flex:1;min-width:140px}
+    .footer{
+      text-align:center;color:var(--muted);padding:14px;font-size:12px
+    }
+    .strobe{animation: strobe 500ms linear infinite}
+    @keyframes strobe{
+      0%{filter:brightness(1)}
+      50%{filter:brightness(2)}
+      100%{filter:brightness(1)}
+    }
+    .pill{padding:8px 10px;border-radius:999px;border:1px solid var(--border);background:rgba(16,24,51,.5);font-size:12px;color:var(--muted)}
+    .help{font-size:12px;color:var(--muted);line-height:1.5}
+    .danger{color:#ef4444}
+    .success{color:#22c55e}
+    .link{color:#93c5fd;text-decoration:none}
+    .hidden{display:none !important}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" role="img" aria-label="SOS icon">
+          <path d="M12 2l9 5v10l-9 5-9-5V7l9-5zm0 2.3L5 7.1v9.8l7 3.9 7-3.9V7.1l-7-2.8z"/>
+          <circle cx="12" cy="12" r="3.2" fill="#ef4444"/>
+        </svg>
+      </div>
+      <div>
+        <div class="title">জরুরি সহায়তা</div>
+        <div class="muted">এক ক্লিকে SOS, লোকেশন ও কন্টাক্ট শেয়ার</div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button class="btn secondary" id="themeToggle" aria-label="থিম টগল">থিম</button>
+      <button class="btn" id="printCard" aria-label="মেডিক্যাল কার্ড প্রিন্ট">কার্ড প্রিন্ট</button>
+      <button class="btn" id="clearData" aria-label="ডেটা ক্লিয়ার">ডেটা ক্লিয়ার</button>
+    </div>
+  </header>
+
+  <main class="container" id="app">
+    <!-- Left column -->
+    <section class="stack">
+      <div class="card">
+        <h2>SOS</h2>
+        <div class="sos" id="sosArea" aria-live="polite">
+          <button class="big" id="sosBtn" aria-label="SOS পাঠান">SOS</button>
+          <div class="status">
+            <div><span id="locStatus">লোকেশন সংগ্রহ হচ্ছে...</span></div>
+            <div><span id="timeStatus">সময়: —</span></div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="row actions" aria-label="দ্রুত অ্যাকশন">
+          <a class="btn accent" id="callPrimary" href="#" aria-label="প্রাইমারি কলে যান">কল করুন</a>
+          <a class="btn" id="smsPrimary" href="#" aria-label="SMS পাঠান">এসএমএস</a>
+          <a class="btn" id="waPrimary" href="#" aria-label="হোয়াটসঅ্যাপে পাঠান">হোয়াটসঅ্যাপ</a>
+          <button class="btn" id="copyInfo" aria-label="তথ্য কপি করুন">তথ্য কপি</button>
+          <button class="btn" id="alarmToggle" aria-label="অ্যালার্ম চালু/বন্ধ">অ্যালার্ম</button>
+        </div>
+        <p class="help" style="margin-top:10px">
+          <span class="pill">টিপস</span> SOS চাপলে প্রাইমারি কন্টাক্টে কল/এসএমএস/হোয়াটসঅ্যাপে লোকেশনসহ বার্তা পাঠানোর চেষ্টা করবে। ব্রাউজারের অনুমতি দরকার হতে পারে।
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>ইনসিডেন্ট টাইপ</h2>
+        <div class="grid">
+          <label class="badge"><input type="radio" name="incident" value="আগুন" /> আগুন</label>
+          <label class="badge"><input type="radio" name="incident" value="দুর্ঘটনা" /> দুর্ঘটনা</label>
+          <label class="badge"><input type="radio" name="incident" value="স্বাস্থ্য সংকট" /> স্বাস্থ্য সংকট</label>
+          <label class="badge"><input type="radio" name="incident" value="অন্যান্য" /> অন্যান্য</label>
+        </div>
+        <div class="stack" style="margin-top:10px">
+          <div class="label">সংক্ষিপ্ত বিবরণ (ঐচ্ছিক)</div>
+          <textarea id="incidentNote" rows="3" placeholder="কি ঘটছে? কোথায়? কতজন?"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>জরুরি নম্বর</h2>
+        <div class="grid-3">
+          <a class="btn" href="tel:999" aria-label="পুলিশ ৯৯৯">পুলিশ ৯৯৯</a>
+          <a class="btn" href="tel:+8801992000000" aria-label="ফায়ার সার্ভিস">ফায়ার সার্ভিস</a>
+          <a class="btn" href="tel:+8801993000000" aria-label="অ্যাম্বুলেন্স">অ্যাম্বুলেন্স</a>
+        </div>
+        <p class="help" style="margin-top:10px">প্রয়োজনে নিজের এলাকার নম্বর কাস্টমাইজ করতে পারেন—কন্টাক্টসে যোগ করুন।</p>
+      </div>
+    </section>
+
+    <!-- Right column -->
+    <section class="stack">
+      <div class="card">
+        <h2>ICE কন্টাক্ট (In Case of Emergency)</h2>
+        <div class="stack">
+          <div class="grid">
+            <div>
+              <div class="label">নাম</div>
+              <input id="cName" class="input" placeholder="নাম" />
+            </div>
+            <div>
+              <div class="label">ফোন (+88...)</div>
+              <input id="cPhone" class="input" placeholder="+8801XXXXXXXXX" />
+            </div>
+          </div>
+          <div class="grid">
+            <div>
+              <div class="label">সম্পর্ক</div>
+              <input id="cRelation" class="input" placeholder="মা/বাবা/বন্ধু" />
+            </div>
+            <div class="row" style="align-items:center;margin-top:22px">
+              <label class="badge"><input type="checkbox" id="cPrimary" /> প্রাইমারি</label>
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn accent" id="addContact">যোগ করুন</button>
+            <button class="btn secondary" id="resetForm">ফর্ম রিসেট</button>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div id="contactsList" class="stack" aria-live="polite"></div>
+      </div>
+
+      <div class="card" id="medicalCard">
+        <h2>মেডিক্যাল তথ্য</h2>
+        <div class="grid">
+          <div>
+            <div class="label">রক্তের গ্রুপ</div>
+            <select id="blood">
+              <option value="">—</option>
+              <option>O+</option><option>O-</option>
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option>
+            </select>
+          </div>
+          <div>
+            <div class="label">অ্যালার্জি</div>
+            <input id="allergy" class="input" placeholder="পেনিসিলিন, চিনাবাদাম..." />
+          </div>
+        </div>
+        <div class="grid" style="margin-top:10px">
+          <div>
+            <div class="label">চলতি মেডিসিন</div>
+            <input id="meds" class="input" placeholder="মেটফরমিন 500mg..." />
+          </div>
+          <div>
+            <div class="label">ক্রনিক সমস্যা</div>
+            <input id="conditions" class="input" placeholder="ডায়াবেটিস, হাইপারটেনশন..." />
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn" id="saveMedical">সেভ</button>
+        </div>
+        <p class="help" style="margin-top:10px">এই তথ্যগুলো SOS বার্তায় যোগ হতে পারে, প্রিন্টেও সংরক্ষণ করা যাবে।</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    লোকাল ডেটা ব্যবহার করা হয়; কোনো সার্ভারে তথ্য পাঠানো হয় না। প্রয়োজন হলে ডেটা ক্লিয়ার করুন।
+  </footer>
+
+  <script>
+    // Utilities
+    const $ = sel => document.querySelector(sel);
+    const el = (tag, attrs={}, children=[]) => {
+      const n = document.createElement(tag);
+      Object.entries(attrs).forEach(([k,v])=>{
+        if(k==='class') n.className=v;
+        else if(k==='html') n.innerHTML=v;
+        else if(k.startsWith('on') && typeof v==='function') n.addEventListener(k.slice(2), v);
+        else n.setAttribute(k,v);
+      });
+      children.forEach(c=> n.appendChild(typeof c==='string'? document.createTextNode(c): c));
+      return n;
+    };
+    const store = {
+      get(key, def){ try{ return JSON.parse(localStorage.getItem(key)) ?? def; }catch{ return def; } },
+      set(key, val){ localStorage.setItem(key, JSON.stringify(val)); },
+      del(key){ localStorage.removeItem(key); }
+    };
+    const formatTime = d => d.toLocaleString('bn-BD',{hour12:true});
+  const toMapLink = (lat, lon) => `https://maps.google.com/?q=${lat},${lon}`;
+    const sanitizePhone = p => String(p||'').replace(/[^+\d]/g,'');
+    const copy = async text => {
+      if(!text) return false;
+      // Prefer async Clipboard API
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        try{ await navigator.clipboard.writeText(text); return true; }
+        catch(err){ console.warn('Clipboard write failed', err); }
+      }
+      // Fallback to textarea + execCommand
+      try{
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed'; ta.style.left='-9999px';
+        document.body.appendChild(ta);
+        ta.select(); ta.setSelectionRange(0, ta.value.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return !!ok;
+      }catch(e){ console.warn('Clipboard fallback failed', e); return false; }
+    };
+
+    // Theme toggle
+    const themeToggle = $('#themeToggle');
+    const root = document.documentElement;
+    themeToggle.addEventListener('click', ()=>{
+      const light = root.getAttribute('data-theme')==='light';
+      root.setAttribute('data-theme', light? '' : 'light');
+    });
+
+    // Contacts
+    let contacts = store.get('contacts', []);
+    const contactsList = $('#contactsList');
+
+    function renderContacts(){
+      contactsList.innerHTML = '';
+      if(!contacts.length){
+        const msg = document.createElement('div');
+        msg.className = 'help';
+        msg.textContent = 'কোনো কন্টাক্ট নেই। উপরে তথ্য দিয়ে যোগ করুন।';
+        contactsList.appendChild(msg);
+        return;
+      }
+      contacts.forEach((c, idx)=>{
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.style.padding = '12px';
+        card.style.margin = '0 0 8px 0';
+
+        const row = document.createElement('div');
+        row.className = 'row';
+        row.style.justifyContent = 'space-between';
+        row.style.alignItems = 'center';
+
+        const left = document.createElement('div');
+        const title = document.createElement('div');
+        title.className = 'title';
+        title.style.fontSize = '16px';
+        title.textContent = c.name + (c.primary ? ' (প্রাইমারি)' : '');
+        const sub = document.createElement('div');
+        sub.className = 'muted';
+        sub.textContent = `ফোন: ${c.phone} • সম্পর্ক: ${c.relation||'—'}`;
+        left.appendChild(title);
+        left.appendChild(sub);
+
+        const right = document.createElement('div');
+        right.className = 'row';
+        right.style.gap = '8px';
+
+        const makeLink = (text, href, target) => {
+          const a = document.createElement('a');
+          a.className = 'btn';
+          a.href = href || '#';
+          if(target) a.target = target;
+          a.rel = 'noopener noreferrer';
+          a.textContent = text;
+          return a;
+        };
+
+        const callA = makeLink('কল', `tel:${sanitizePhone(c.phone)}`);
+        const smsA = makeLink('এসএমএস', `sms:${sanitizePhone(c.phone)}?body=${encodeURIComponent('জরুরি সাহায্য প্রয়োজন')}`);
+        const waA = makeLink('WA', `https://wa.me/${sanitizePhone(c.phone)}?text=${encodeURIComponent('জরুরি সাহায্য প্রয়োজন')}`, '_blank');
+
+        const editBtn = document.createElement('button'); editBtn.className='btn'; editBtn.textContent='এডিট'; editBtn.addEventListener('click', ()=> editContact(idx));
+        const delBtn = document.createElement('button'); delBtn.className='btn secondary'; delBtn.textContent='ডিলিট'; delBtn.addEventListener('click', ()=> deleteContact(idx));
+
+        right.appendChild(callA); right.appendChild(smsA); right.appendChild(waA); right.appendChild(editBtn); right.appendChild(delBtn);
+
+        row.appendChild(left); row.appendChild(right); card.appendChild(row);
+        contactsList.appendChild(card);
+      });
+      updatePrimaryLinks();
+    }
+
+    function addContact(){
+      const c = {
+        name: $('#cName').value.trim(),
+        phone: sanitizePhone($('#cPhone').value.trim()),
+        relation: $('#cRelation').value.trim(),
+        primary: $('#cPrimary').checked
+      };
+      if(!c.name || !c.phone){ alert('নাম এবং ফোন প্রয়োজন'); return; }
+      if(c.primary){
+        contacts = contacts.map(x=>({...x, primary:false}));
+      }
+      contacts.push(c);
+      store.set('contacts', contacts);
+      renderContacts();
+      $('#cName').value=''; $('#cPhone').value=''; $('#cRelation').value=''; $('#cPrimary').checked=false;
+    }
+    function editContact(idx){
+      const c = contacts[idx];
+      $('#cName').value = c.name;
+      $('#cPhone').value = c.phone;
+      $('#cRelation').value = c.relation||'';
+      $('#cPrimary').checked = c.primary||false;
+      contacts.splice(idx,1);
+      store.set('contacts', contacts);
+      renderContacts();
+    }
+    function deleteContact(idx){
+      if(!confirm('কন্টাক্ট ডিলিট করবেন?')) return;
+      contacts.splice(idx,1);
+      store.set('contacts', contacts);
+      renderContacts();
+    }
+    function getPrimaryContact(){
+      return contacts.find(c=>c.primary) || contacts[0];
+    }
+    $('#addContact').addEventListener('click', addContact);
+    $('#resetForm').addEventListener('click', ()=> {
+      $('#cName').value=''; $('#cPhone').value=''; $('#cRelation').value=''; $('#cPrimary').checked=false;
+    });
+
+    // Medical card
+    const medical = {
+      load(){
+        const m = store.get('medical', {});
+        $('#blood').value = m.blood || '';
+        $('#allergy').value = m.allergy || '';
+        $('#meds').value = m.meds || '';
+        $('#conditions').value = m.conditions || '';
+      },
+      save(){
+        const m = {
+          blood: $('#blood').value,
+          allergy: $('#allergy').value.trim(),
+          meds: $('#meds').value.trim(),
+          conditions: $('#conditions').value.trim()
+        };
+        store.set('medical', m);
+        alert('মেডিক্যাল তথ্য সেভ হয়েছে');
+      },
+      toText(){
+        const m = store.get('medical', {});
+        const parts = [];
+        if(m.blood) parts.push(`রক্তের গ্রুপ: ${m.blood}`);
+        if(m.allergy) parts.push(`অ্যালার্জি: ${m.allergy}`);
+        if(m.meds) parts.push(`মেডিসিন: ${m.meds}`);
+        if(m.conditions) parts.push(`ক্রনিক: ${m.conditions}`);
+        return parts.join(' • ');
+      }
+    };
+    $('#saveMedical').addEventListener('click', medical.save);
+    medical.load();
+
+    // Location
+    let currentLoc = null;
+    const locStatus = $('#locStatus');
+    const timeStatus = $('#timeStatus');
+    function getLocation(){
+      if(!('geolocation' in navigator)){
+        locStatus.textContent = 'লোকেশন অ্যাক্সেস ব্রাউজারে পাওয়া যায়নি';
+        return;
+      }
+
+      // Prefer Permissions API to give nicer feedback
+      const tryGet = () => navigator.geolocation.getCurrentPosition(
+        (pos)=>{
+          const {latitude, longitude, accuracy} = pos.coords;
+          currentLoc = {lat: latitude.toFixed(6), lon: longitude.toFixed(6), acc: Math.round(accuracy), time: new Date()};
+          locStatus.textContent = `অবস্থান: ${currentLoc.lat}, ${currentLoc.lon} • নির্ভুলতা ~${currentLoc.acc}m`;
+          timeStatus.textContent = `সময়: ${formatTime(currentLoc.time)}`;
+          store.set('lastLoc', currentLoc);
+        },
+        (err)=>{
+          console.warn('Geolocation error', err);
+          locStatus.textContent = 'লোকেশন নিতে পারিনি';
+          // fallback to last known
+          const last = store.get('lastLoc', null);
+          if(last){
+            currentLoc = last;
+            locStatus.textContent = `শেষ অবস্থান: ${last.lat}, ${last.lon} • ~${last.acc}m`;
+            timeStatus.textContent = `সময়: ${formatTime(new Date(last.time))}`;
+          }
+        },
+        {enableHighAccuracy:true, timeout:8000, maximumAge:10000}
+      );
+
+      if(navigator.permissions && navigator.permissions.query){
+        try{
+          navigator.permissions.query({name:'geolocation'}).then(p=>{
+            if(p.state === 'granted'){
+              tryGet();
+            }else if(p.state === 'prompt'){
+              // Will prompt the user
+              tryGet();
+            }else{
+              // denied
+              locStatus.textContent = 'লোকেশন অনুমতি নাকচ করা হয়েছে';
+              const last = store.get('lastLoc', null);
+              if(last){ currentLoc = last; locStatus.textContent = `শেষ অবস্থান: ${last.lat}, ${last.lon} • ~${last.acc}m`; timeStatus.textContent = `সময়: ${formatTime(new Date(last.time))}`; }
+            }
+          }).catch(()=>{ tryGet(); });
+        }catch(e){ tryGet(); }
+      }else{ tryGet(); }
+    }
+    getLocation();
+
+    // Incident type
+    function getIncident(){
+      const r = document.querySelector('input[name="incident"]:checked');
+      const t = r ? r.value : 'অনির্দিষ্ট';
+      const note = $('#incidentNote').value.trim();
+      return {type:t, note};
+    }
+
+    // Primary links update
+    const callPrimary = $('#callPrimary');
+    const smsPrimary = $('#smsPrimary');
+    const waPrimary = $('#waPrimary');
+
+    function updatePrimaryLinks(){
+      const p = getPrimaryContact();
+      if(!callPrimary || !smsPrimary || !waPrimary) return;
+      if(!p){
+        callPrimary.href = '#'; smsPrimary.href='#'; waPrimary.href='#';
+        callPrimary.classList.add('secondary');
+        return;
+      }
+      const msg = buildMessage();
+      const phone = sanitizePhone(p.phone);
+      try{ callPrimary.href = `tel:${phone}`; }catch(e){ callPrimary.href='#'; }
+      try{ smsPrimary.href = `sms:${phone}?body=${encodeURIComponent(msg)}`; }catch(e){ smsPrimary.href='#'; }
+      try{ waPrimary.href = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`; }catch(e){ waPrimary.href='#'; }
+      callPrimary.classList.remove('secondary');
+    }
+
+    // Build emergency message
+    function buildMessage(){
+      const inc = getIncident();
+      const mtxt = medical.toText();
+      const loc = currentLoc || store.get('lastLoc', null);
+      const locStr = loc ? `লোকেশন: ${toMapLink(loc.lat, loc.lon)}` : 'লোকেশন পাওয়া যায়নি';
+      const parts = [];
+      parts.push(`SOS: ${inc.type}`);
+      if(inc.note) parts.push(`বিবরণ: ${inc.note}`);
+      parts.push(locStr);
+      if(mtxt) parts.push(`মেডিক্যাল: ${mtxt}`);
+      return parts.filter(Boolean).join(' | ');
+    }
+
+    // Alarm / Strobe
+    let alarmOn = false;
+    let audioCtx = null;
+    let oscillator = null;
+    const sosArea = $('#sosArea');
+    function startAlarm(){
+      alarmOn = true;
+      sosArea.classList.add('strobe');
+      try{
+        if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        // Some browsers require user gesture to resume audio context
+        if(audioCtx.state === 'suspended' && typeof audioCtx.resume === 'function'){
+          audioCtx.resume().catch(e=>console.warn('Audio resume failed', e));
+        }
+        oscillator = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        oscillator.type = 'sine';
+        try{ oscillator.frequency.setValueAtTime(1200, audioCtx.currentTime); }catch(e){}
+        try{ gain.gain.setValueAtTime(0.1, audioCtx.currentTime); }catch(e){ if(gain.gain) gain.gain.value = 0.1; }
+        oscillator.connect(gain).connect(audioCtx.destination);
+        oscillator.start();
+      }catch(e){ console.warn('Audio init failed', e); }
+    }
+    function stopAlarm(){
+      alarmOn = false;
+      sosArea.classList.remove('strobe');
+      try{
+        if(oscillator){ try{ oscillator.stop(); }catch(e){} }
+        if(audioCtx){ try{ audioCtx.close(); }catch(e){ console.warn('Audio close failed', e); } }
+      }catch(e){}
+      oscillator=null; audioCtx=null;
+    }
+
+    // SOS handler
+    const sosBtn = $('#sosBtn');
+    sosBtn.addEventListener('click', async ()=>{
+      try{
+        // Refresh location and build message afterwards
+        await (async ()=>{ getLocation(); })();
+        const p = getPrimaryContact();
+        const msg = buildMessage();
+
+        // Start alarm/strobe immediately and ensure it stops after 30s
+        startAlarm();
+        const alarmTimeout = setTimeout(()=>{ if(alarmOn) stopAlarm(); }, 30000);
+
+        if(p){
+          const phone = sanitizePhone(p.phone);
+          // Attempt call (opens dialer)
+          try{ if(callPrimary.href && callPrimary.href !== '#') callPrimary.click(); }
+          catch(e){ console.warn('Call attempt failed', e); }
+          // Attempt SMS
+          try{ if(smsPrimary.href && smsPrimary.href !== '#') smsPrimary.click(); }
+          catch(e){ console.warn('SMS attempt failed', e); }
+          // WhatsApp: open in new tab if possible
+          try{ window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank'); }
+          catch(e){ console.warn('WA open failed', e); }
+        }else{
+          alert('প্রাথমিক কন্টাক্ট নেই — দয়া করে একটি কন্টাক্ট যোগ করুন');
+        }
+
+        // Copy info as backup and inform user
+        const copied = await copy(msg);
+        if(copied){ alert('SOS তথ্য ক্লিপবোর্ডে কপি হয়েছে'); }
+        else{ alert('কপি করা যায়নি — অনুগ্রহ করে ফোন/মেসেজের মাধ্যমে শেয়ার করুন'); }
+
+        clearTimeout(alarmTimeout);
+      }catch(e){
+        console.error('SOS action failed', e);
+        alert('SOS কাজ সম্পন্ন করা যায়নি: ' + (e && e.message ? e.message : 'Unknown error'));
+        try{ stopAlarm(); }catch(_){}
+      }
+    });
+
+    // Alarm toggle button
+    $('#alarmToggle').addEventListener('click', ()=>{
+      alarmOn ? stopAlarm() : startAlarm();
+    });
+
+    // Copy info button
+    $('#copyInfo').addEventListener('click', async ()=>{
+      const ok = await copy(buildMessage());
+      alert(ok? 'তথ্য কপি হয়েছে' : 'কপি করা যায়নি');
+    });
+
+    // Print medical card
+    $('#printCard').addEventListener('click', ()=>{
+      window.print();
+    });
+
+    // Clear data
+    $('#clearData').addEventListener('click', ()=>{
+      if(!confirm('সব লোকাল ডেটা ক্লিয়ার করবেন?')) return;
+      store.del('contacts'); store.del('medical'); store.del('lastLoc');
+      contacts = [];
+      renderContacts(); medical.load();
+      alert('ডেটা ক্লিয়ার হয়েছে');
+    });
+
+    // Initialize
+    renderContacts();
+    updatePrimaryLinks();
+
+    // Update links when incident or note changes
+    document.querySelectorAll('input[name="incident"]').forEach(r=>{
+      r.addEventListener('change', updatePrimaryLinks);
+    });
+    $('#incidentNote').addEventListener('input', updatePrimaryLinks);
+
+    // Accessibility: keyboard focus ring for big SOS
+    sosBtn.addEventListener('keydown', (e)=>{
+      if(e.key==='Enter' || e.key===' '){ e.preventDefault(); sosBtn.click(); }
+    });
+  </script>
+
+  <!-- Print styles -->
+  <style>
+    @media print{
+      body{background:white;color:black}
+      header, .divider, .actions, #contactsList .btn, .toolbar, .footer, .sos, #incidentNote{display:none !important}
+      .card{box-shadow:none;border:1px solid #999}
+      #medicalCard{page-break-inside:avoid}
+    }
+  </style>
+</body>
+</html>
